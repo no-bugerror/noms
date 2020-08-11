@@ -31,18 +31,28 @@ document.addEventListener('DOMContentLoaded', onLoad);
 async function onLoad() {
   const collegeLocations = await (await fetch('./assets/college-locations.json')).json();
 
-  // Add all colleges as dropdown options
-  const collegeDropdown = document.getElementById('colleges-select');
+  // Grab the datalist and remove its ID (destroying the select-datalist relationship),
+  // to improve performance while adding the options to the datalist.
+  const collegeDataList = document.getElementById('colleges');
+  collegeDataList.removeAttribute('id');
+
+  // Add all colleges as datalist options. We use a document fragment because the
+  // DOM is slow if we add each option individually and let the DOM update in between.
+  const fragment = document.createDocumentFragment();
   collegeLocations.forEach((location) => {
     const newOption = document.createElement('option');
-    newOption.textContent = location.NAME;
-    newOption.value = location.UNITID;
+    newOption.setAttribute('data-value', location.UNITID);
+    newOption.value = location.NAME;
 
-    collegeDropdown.appendChild(newOption);
+    fragment.appendChild(newOption);
   });
 
+  // Add the options and restore the select-datalist relationship.
+  collegeDataList.appendChild(fragment);
+  collegeDataList.setAttribute('id', 'colleges');
+
   // When users select an option from the dropdown, send them to that page.
-  collegeDropdown.addEventListener('input', navigateUserToCollegePage);
+  document.getElementById('colleges-input').addEventListener('change', navigateUserToCollegePage);
 }
 
 /**
@@ -50,6 +60,13 @@ async function onLoad() {
  * navigate them to the appropriate college's page.
  */
 function navigateUserToCollegePage() {
-  const collegeid = document.getElementById('colleges-select').value;
-  window.location.href = `/find-events.html?collegeid=${collegeid}`;
+  const collegeName = document.getElementById('colleges-input').value;
+  const option = document.querySelector(`#colleges option[value='${collegeName}']`);
+
+  // Only navigate to the page if that college exists in our list of colleges.
+  // TODO: display 'We haven't heard of that college!"/similar to the user if not recognized.
+  if (option) {
+    const collegeId = option.dataset.value;
+    window.location.href = `/find-events.html?collegeid=${collegeId}`;
+  }
 }
