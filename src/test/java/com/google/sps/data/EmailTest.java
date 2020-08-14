@@ -30,8 +30,8 @@ import org.junit.runners.JUnit4;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
-/** */
-@RunWith(MockitoJUnitRunner.class)
+/** Tests querying users and sending emails from an authorized account.*/
+@RunWith(JUnit4.class)
 public final class UserDataServletTest {
 
 }
