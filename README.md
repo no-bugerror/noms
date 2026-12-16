@@ -1,5 +1,5 @@
 # 🍱 noms
-[![Build](https://github.com/googleinterns/noms/workflows/Build/badge.svg)](https://github.com/googleinterns/noms/actions) [![Test](https://github.com/googleinterns/noms/workflows/Test/badge.svg)](https://github.com/googleinterns/noms/actions) [![Lint](https://github.com/googleinterns/noms/workflows/Lint/badge.svg)](https://github.com/googleinterns/noms/actions)
+[![Build](https://github.com/no-bugerror/noms/workflows/Build/badge.svg)](https://github.com/no-bugerror/noms/actions) [![Test](https://github.com/no-bugerror/noms/workflows/Test/badge.svg)](https://github.com/no-bugerror/noms/actions) [![Lint](https://github.com/no-bugerror/noms/workflows/Lint/badge.svg)](https://github.com/no-bugerror/noms/actions)
 
 
 >A full-stack web application connecting students and college organizations to battle food insecurity and food waste.
@@ -104,7 +104,7 @@ mvn package appengine:run
 ## Authors
 Google STEP (Student Training in Engineering Program) Pod #186, Summer 2020
 
-[@areetaw](https://github.com/areetaw):
+[@Michael](https://github.com/no-bugerror):
 - Email notifications
 - Contact page
 
